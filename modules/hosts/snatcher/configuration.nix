@@ -109,7 +109,7 @@
     systemd.user.services.ap-worlds-sync = {
       Unit.Description = "Sync Archipelago custom worlds from ndc-files";
       Service.Type = "oneshot";
-      Service.ExecStart = "${pkgs.rclone}/bin/rclone copy ndc-files:/ndcap/Worlds %h/AP/custom_worlds --transfers 8";
+      Service.ExecStart = "${pkgs.rclone}/bin/rclone copy %h/AP/custom_worlds ndc-files:/ndcap/Worlds --transfers 8";
     };
     systemd.user.timers.ap-worlds-sync = {
       Unit.Description = "Archipelago worlds sync: on-boot + hourly";
