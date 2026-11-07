@@ -49,8 +49,10 @@
       environment.systemPackages = with pkgs; [
         blanket
         dbeaver-bin
-        feishin
+        feishin music-assistant-desktop
         audacity
+        gimp inkscape
+        libreoffice
 
         # mini tools
         mousam gitte
@@ -83,7 +85,7 @@
         tree
         unrar unzip
         rar zip
-        imagemagick
+        imagemagick ffmpeg
         jq yq
         wl-clipboard-rs
         inputs.nix-converter.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -91,6 +93,7 @@
         vivaldi vivaldi-ffmpeg-codecs
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty
         helium
         
         voxtype voxtype-vulkan
@@ -112,6 +115,8 @@
         winePackages.yabridge
 
         game-devices-udev-rules
+
+        waydroid-helper
       ];
 
       services.openssh.enable = true;
@@ -131,6 +136,8 @@
       };
 
       programs.xonsh.enable = true;
+
+      virtualisation.waydroid.enable = true;
   
   };
 }

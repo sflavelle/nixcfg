@@ -5,6 +5,7 @@
             self.nixosModules.snatcherConfig
             self.nixosModules.commonSetup
             self.nixosModules.gaming
+            self.nixosModules.creativePrograms
             self.nixosModules.archipelago
             self.nixosModules.userLily
             self.nixosModules.mountsHome

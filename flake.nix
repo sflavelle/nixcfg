@@ -32,6 +32,7 @@
     iloader.url = "github:nab138/iloader";
     audiocpp.url = "github:0xShug0/audio.cpp";
     audiocpp.inputs.nixpkgs.follows = "nixpkgs";
+    artcraft.url = "github:ipeglin/artcraft-nix";
 
     umbriel = {
       url = "github:noctalia-dev/umbriel";

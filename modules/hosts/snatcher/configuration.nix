@@ -83,9 +83,6 @@
   users.users."lily".packages = with pkgs; [
     pipeweaver
     calibre
-    bitwig-studio inputs.demucs.packages.x86_64-linux.demucs
-    davinci-resolve-studio
-    godot
     rclone
     (python313Packages.beets.override {
       pluginOverrides = {
@@ -95,7 +92,7 @@
         };
       };
     })
-    inputs.audiocpp.packages.x86_64-linux.rocm
+    # inputs.audiocpp.packages.x86_64-linux.rocm
 
     hydrus
 
@@ -280,7 +277,6 @@
       freeglut
       libjpeg
       libpng
-      libpng12
       libsamplerate
       libmikmod
       libtheora
