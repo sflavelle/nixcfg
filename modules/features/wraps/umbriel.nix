@@ -121,6 +121,9 @@
                 default_width_fraction = 0.55;
                 new_on_top = true;
               };
+              tabs = {
+                middle_click_closes = true;
+              };
               # dwindle.preserve_split = false; # uncomment to keep split direction
             };
 
@@ -203,6 +206,7 @@
             # Overview — https://docs.noctalia.dev/umbriel/workspaces-overview/
             overview = {
               zoom = 0.5;
+              workspace_wallpaper = false;
               # background_blur = true;
             };
 
@@ -248,9 +252,12 @@
             };
             keybinds =
               let
+                zenb = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
                 noct = lib.getExe pkgs.noctalia;
+
                 nipc = "${noct} msg";
                 uipc = "${lib.getExe pkgs.umbriel} msg";
+                browser = lib.getExe zenb;
                 term = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty;
               in
               {
@@ -260,21 +267,26 @@
                 "Mod+Shift+F" = "window-toggle-fullscreen";
                 "Mod+Ctrl+F" = "window-toggle-maximize-to-edges";
 
-                "Mod+Shift+Space" = "window-toggle-floating";
+                "Mod+Shift+Tab" = "window-toggle-floating";
+
+                "Mod+Alt+Tab" = "column-toggle-tabbed";
+                "Mod+Alt+Left" = "column-focus-tab-previous";
+                "Mod+Alt+Right" = "column-focus-tab-next";
 
                 "Mod+C" = "column-center";
 
-                "Mod+T" = "spawn:${term}";
+                "Mod+T" = "spawn ${term}";
+                "Mod+V" = "spawn ${nipc} panel-toggle clipboard";
 
-                "Mod+E" = "spawn:${term} --class=yazi -e ${lib.getExe pkgs.yazi}";
-                "Mod+Shift+E" = "spawn:${lib.getExe pkgs.kdePackages.dolphin}";
-                "Mod+B" = "spawn:helium";
+                "Mod+E" = "spawn ${term} --class=yazi -e ${lib.getExe pkgs.yazi}";
+                "Mod+Shift+E" = "spawn ${lib.getExe pkgs.kdePackages.dolphin}";
+                "Mod+B" = "spawn ${browser}";
 
-                "Mod+Shift+Escape" = "spawn:${term} --class=btop -e ${lib.getExe pkgs.btop}";
-                "Mod+Space" = "spawn:${nipc} panel-toggle launcher";
+                "Mod+Shift+Escape" = "spawn ${term} --class=btop -e ${lib.getExe pkgs.btop}";
+                "Mod+Space" = "spawn ${nipc} panel-toggle launcher";
 
-                "Mod+Comma" = "spawn:${nipc} settings-toggle";
-                "Mod+Period" = "spawn:${nipc} panel-toggle liamwh/emoji-picker:wide";
+                "Mod+Comma" = "spawn ${nipc} settings-toggle";
+                "Mod+Period" = "spawn ${nipc} panel-toggle liamwh/emoji-picker:wide";
 
                 "Mod+R" = "window-cycle-primary-extent";
                 # "Mod+Ctrl+R".reset-window-height = [ ];
@@ -304,31 +316,33 @@
                 "Mod+BracketLeft" = "window-consume-or-expel-left";
                 "Mod+BracketRight" = "window-consume-or-expel-right";
 
-                "Mod+1" = "workspace-switch:1";
-                "Mod+2" = "workspace-switch:2";
-                "Mod+3" = "workspace-switch:3";
-                "Mod+4" = "workspace-switch:4";
-                "Mod+5" = "workspace-switch:5";
-                "Mod+6" = "workspace-switch:6";
-                "Mod+7" = "workspace-switch:7";
-                "Mod+8" = "workspace-switch:8";
-                "Mod+9" = "workspace-switch:9";
-                "Mod+Shift+1" = "window-move-to-workspace:1";
-                "Mod+Shift+2" = "window-move-to-workspace:2";
-                "Mod+Shift+3" = "window-move-to-workspace:3";
-                "Mod+Shift+4" = "window-move-to-workspace:4";
-                "Mod+Shift+5" = "window-move-to-workspace:5";
-                "Mod+Shift+6" = "window-move-to-workspace:6";
-                "Mod+Shift+7" = "window-move-to-workspace:7";
-                "Mod+Shift+8" = "window-move-to-workspace:8";
-                "Mod+Shift+9" = "window-move-to-workspace:9";
-                "Mod+Return" = "workspace-set-layout:toggle";
+                "Mod+1" = "workspace-switch 1";
+                "Mod+2" = "workspace-switch 2";
+                "Mod+3" = "workspace-switch 3";
+                "Mod+4" = "workspace-switch 4";
+                "Mod+5" = "workspace-switch 5";
+                "Mod+6" = "workspace-switch 6";
+                "Mod+7" = "workspace-switch 7";
+                "Mod+8" = "workspace-switch 8";
+                "Mod+9" = "workspace-switch 9";
+                "Mod+Shift+1" = "window-move-to-workspace 1";
+                "Mod+Shift+2" = "window-move-to-workspace 2";
+                "Mod+Shift+3" = "window-move-to-workspace 3";
+                "Mod+Shift+4" = "window-move-to-workspace 4";
+                "Mod+Shift+5" = "window-move-to-workspace 5";
+                "Mod+Shift+6" = "window-move-to-workspace 6";
+                "Mod+Shift+7" = "window-move-to-workspace 7";
+                "Mod+Shift+8" = "window-move-to-workspace 8";
+                "Mod+Shift+9" = "window-move-to-workspace 9";
+                "Mod+Return" = "workspace-set-layout toggle";
 
-                "Mod+Tab" = "scratchpad-toggle";
-                "Mod+Shift+Tab" = "window-toggle-scratchpad";
+                "Mod+S" = "scratchpad-toggle";
+                "Mod+Shift+S" = "window-toggle-scratchpad";
 
-                "Mod+Minus" = "window-modify-primary-extent:-0.1";
-                "Mod+Equal" = "window-modify-primary-extent:0.1";
+                "Mod+Minus" = "window-modify-primary-extent -0.1";
+                "Mod+Equal" = "window-modify-primary-extent 0.1";
+                "Mod+Shift+Minus" = "window-modify-secondary-extent -0.1";
+                "Mod+Shift+Equal" = "window-modify-secondary-extent 0.1";
 
                 "Mod+F1" = "cheatsheet-open";
 
@@ -340,19 +354,19 @@
                 # "Mod+Comma".spawn-sh = "${ipc} settings toggle";
                 # "Mod+L".spawn-sh = "${ipc} lock lock";
 
-                "Print" = "spawn:${nipc} screenshot-region";
-                "Ctrl+Print" = "spawn:${nipc} screenshot-fullscreen";
-                "Shift+Print" = "spawn:${nipc} screenshot-annotate";
+                "Print" = "spawn ${nipc} screenshot-region";
+                "Ctrl+Print" = "spawn ${nipc} screenshot-fullscreen";
+                "Shift+Print" = "spawn ${nipc} screenshot-annotate";
 
                 # Multimedia Keys
 
-                "XF86AudioLowerVolume" = "spawn:${nipc} volume-down";
-                "XF86AudioMicMute" = "spawn:${nipc} mic-mute";
-                "XF86AudioMute" = "spawn:${nipc} volume-mute";
-                "XF86AudioRaiseVolume" = "spawn:${nipc} volume-up";
+                "XF86AudioLowerVolume" = "spawn ${nipc} volume-down";
+                "XF86AudioMicMute" = "spawn ${nipc} mic-mute";
+                "XF86AudioMute" = "spawn ${nipc} volume-mute";
+                "XF86AudioRaiseVolume" = "spawn ${nipc} volume-up";
 
-                "XF86MonBrightnessDown" = "spawn:${nipc} brightness-down";
-                "XF86MonBrightnessUp" = "spawn:${nipc} brightness-up";
+                "XF86MonBrightnessDown" = "spawn ${nipc} brightness-down";
+                "XF86MonBrightnessUp" = "spawn ${nipc} brightness-up";
               };
             layer_rule = [
               {

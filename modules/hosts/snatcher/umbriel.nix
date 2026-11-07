@@ -14,7 +14,7 @@
             };
             output = {
                 "Philips Consumer Electronics Company PHL 216V6 ZV01929011836" = { # Top-Left
-                    scale = 1.0;
+                    scale = 0.75;
                     position = [ 0 0 ];
                     mode = "1920x1080";
                 };
@@ -22,18 +22,21 @@
                     scale = 1.0;
                     tearing = true;
                     vrr = "always";
-                    position = [0 1080];
+                    position = [ 0 1440 ];
                     mode = "5120x1440@165";
-                    layout.scrolling.default_extent_fraction = 0.25;
+                    layout = {
+                        # extent_presets = [ 0.25 0.333 0.5 0.667 0.75 ];
+                        scrolling.default_extent_fraction = 0.25;
+                    };
                 };
                 "Microstep MSI G24C6 0x00000243" = { # Top-Right
-                    scale = 1;
-                    position = [ 2520 0 ];
+                    scale = 0.75;
+                    position = [ 2560 0 ];
                     mode = "1920x1080@60";
                 };
                 "Graphica Computer HD Display Unknown" = { # Mini Display
                     scale = 1.25; # 1 is just a touch too small :(
-                    position = [ 1920 2520 ];
+                    position = [ 1920 2880 ];
                     mode = "1920x720";
                 };
             };
@@ -41,8 +44,8 @@
                 {
                     name = "Browser";
                     output = "Lenovo Group Limited R45w-30 UPP07HR8";
-                    layout.mode = "master";
-                    layout.master.position = "center";
+                    # layout.mode = "master";
+                    # layout.master.position = "center";
                 }
                 {
                     name = "Chat";
@@ -61,6 +64,15 @@
                     name = "Sysmon";
                     output = "Graphica Computer HD Display Unknown";
                     layout.mode = "dwindle";
+                }
+                {
+                    name = "Utils";
+                    output = "Graphica Computer HD Display Unknown";
+                    # layout.mode = "dwindle";
+                }
+                {
+                    name = "Music";
+                    output = "Graphica Computer HD Display Unknown";
                 }
                 {
                     name = "Media";
@@ -82,16 +94,37 @@
                 {
                     match.app_id = "(discord|Dorion|fluxer|element|telegram)";
                     default_workspace = "Chat";
+                    default_scrolling_column = "chat";
+                    default_column_display = "tabbed";
                 }
                 {
-                    match.app_id = "(feishin|mpv|vacuumtube)";
+                    match.app_id = "(mpv|vacuumtube)";
                     default_workspace = "Media";
                     default_maximize_to_edges = true;
                 }
                 {
-                    match.app_id = "^(steam_proton|steam_app.*|.?zdoom|sm64.+|com.twilitrealm.dusk|DK64Recompiled)$";
+                    match.app_id = "(feishin)";
+                    default_workspace = "Music";
+                    default_maximize_to_edges = true;
+                }
+                {
+                    match.app_id = "^(steam_proton|steam_app.*|.?zdoom|sm64.+|com.twilitrealm.dusk)$";
                     default_floating = false;
                     default_fullscreen = true;
+                    default_workspace = "Games";
+                }
+                {
+                    match.app_id = "^(DK64|BlastCorps)Recompiled$";
+                    default_floating = false;
+                    default_fullscreen = true;
+                    default_workspace = "Games";
+                }
+                {
+                    match.app_id = "^(steam|net.lutris.Lutris)$";
+                    match.title = "^(Steam|Lutris)$";
+                    default_floating = false;
+                    default_scrolling_column = "launchers";
+                    default_column_display = "tabbed";
                     default_workspace = "Games";
                 }
                 {
@@ -108,7 +141,7 @@
                 }
                 {
                     match.app_id = "localsend_app";
-                    default_workspace = "Utility";
+                    default_workspace = "Utils";
                     default_scrolling_extent_px = 600;
                 }
                 {
