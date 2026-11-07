@@ -5,8 +5,8 @@
             enable = true;
             package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.neuri;
         };
-        programs.dms-shell.enable = true;
-        programs.dms-shell.systemd.target = "niri-session.target";
+        programs.dux-shell.enable = true;
+        programs.dux-shell.systemd.target = "niri-session.target";
         environment.systemPackages = with pkgs; [
           zathura loupe kdePackages.qt6ct
         ];

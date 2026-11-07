@@ -2,7 +2,7 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
-  electron_42,
+  electron_45,
   zip,
   makeWrapper,
   copyDesktopItems,
@@ -20,7 +20,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-OA3UjqJTELqe2nn2y2/ztQxipENt873Iw5WDsjyjjRc=";
   };
 
-  electron = electron_42;
+  electron = electron_45;
 
   npmDepsHash = "sha256-kKyOjpl6LwUOdWP5+AN8m2RxMcDhzov3YLw1rhUna3k=";
 
