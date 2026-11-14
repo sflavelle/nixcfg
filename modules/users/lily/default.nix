@@ -20,6 +20,7 @@
 
     home-manager.sharedModules = [
       inputs.nixcord.homeModules.nixcord
+      ../../../opts/pc-pulse.nix
     ];
 
     home-manager.users.lily = {
@@ -35,6 +36,23 @@
 
       systemd.user.sessionVariables = {
         EDITOR = "hx";
+      };
+
+      services.pc-pulse = {
+        enable = true;
+        settings = let
+          hostname = config.networking.hostName;
+          in {
+          id = hostname;
+          name = hostname;
+          bind = "0.0.0.0";
+          port = 8752;
+          token = "gaGQwQI+Czei43EySLRWYg==";
+
+          # The executable is in the immutable Nix store, so disable self-updates.
+          auto_update = false;
+          update_repo = "";
+        };
       };
 
       programs.nixcord = {
