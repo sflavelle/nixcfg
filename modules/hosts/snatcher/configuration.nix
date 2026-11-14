@@ -44,9 +44,11 @@
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.noctalia-greeter.enable = true;
-  services.displayManager.defaultSession = "niri";
+  services.displayManager.defaultSession = "umbriel";
   services.desktopManager.plasma6.enable = true;
   programs.umbriel.enable = true;
+
+  services.hardware.openrgb.enable = true;
 
   services.udev.packages = [ pkgs.quark-goldleaf ];
 

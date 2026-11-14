@@ -1,4 +1,4 @@
-{ self, inputs, ... }: {
+{ self, inputs, config, ... }: {
 
   flake.nixosModules.userLily = { pkgs, lib, config, ... }: let
     primEmail = "me@neurario.com";
@@ -8,7 +8,7 @@
       isNormalUser = true;
       description = "Lily Flavelle";
       extraGroups = [ "networkmanager" "wheel" "input" "uinput" "audio" ];
-      shell = pkgs.fish;
+      shell = pkgs.zsh;
       linger = true;
       packages = with pkgs; [
         rclone
@@ -62,6 +62,33 @@
         config.useQuickCss = true;
       };
 
+      programs.zsh = {
+        enable = true;
+        shellAliases = let
+            eza = lib.getExe pkgs.eza;
+          in {
+            ls = eza;
+            ll = "${eza} -l";
+            cat = lib.getExe pkgs.bat;
+            helix = "hx";
+            tldr = lib.getExe pkgs.tealdeer;
+          };
+        antidote = {
+          enable = true;
+          plugins = [''
+            zsh-users/zsh-autosuggestions
+            ohmyzsh/ohmyzsh
+            unixorn/fzf-zsh-plugin
+          '']; # explanation of "path:..." and other options explained in Antidote README.
+        };
+        initContent = let
+            confOmp = ./posh.yaml;
+          in lib.mkOrder 1200 ''
+          eval ''$(${lib.getExe pkgs.zoxide} init --cmd cd zsh)
+          eval ''$(${lib.getExe pkgs.oh-my-posh} init zsh -c ${confOmp} --eval)
+        '';
+      };
+
       programs.fish = {
         enable = true;
         shellAliases = let
@@ -81,6 +108,14 @@
         '';
       };
 
+      # programs.nushell = {
+      #   enable = true;
+      #   loadSessionVariables = true;
+      #   plugins = with pkgs.nushellPlugins; [
+      #     polars query desktop_notifications
+      #   ];
+      # };
+
       programs.git = {
         enable = true;
         settings = {
@@ -93,7 +128,7 @@
       };
       programs.gh = {
         enable = true;
-        gitCredentialHelper.enable = true;
+        # gitCredentialHelper.enable = true;
       };
 
       programs.helix = {

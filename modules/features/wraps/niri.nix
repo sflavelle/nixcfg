@@ -86,7 +86,7 @@
                 };
 
                 binds = let
-                    dms = lib.getExe pkgs.dms-shell;
+                    dms = lib.getExe pkgs.dux-shell;
                     ipc = "${dms} ipc call";
                     term = lib.getExe self'.packages.neuAlacritty;
                     # yazi = inputs.wrapper-modules.wrappers.yazi.wrap {
@@ -345,7 +345,7 @@
                 ];
 
                 spawn-at-startup = [
-                    [ (lib.getExe pkgs.voxtype) ]
+                    # [ (lib.getExe pkgs.voxtype) ]
                     # [ (lib.getExe pkgs.dorion) ]
                 ];
             };

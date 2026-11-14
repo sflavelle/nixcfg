@@ -53,6 +53,7 @@
         audacity
         gimp inkscape
         libreoffice
+        pwvucontrol
 
         # mini tools
         mousam gitte
@@ -60,7 +61,6 @@
         # cli tools
         gnumake gcc cmake
         git diffnav
-        nushell
         aria2
         wget
         bat
@@ -96,7 +96,7 @@
         self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty
         helium
         
-        voxtype voxtype-vulkan
+        # voxtype voxtype-vulkan
         netbird
         zoxide
         yazi
@@ -130,6 +130,7 @@
       };
 
       programs.fish.enable = true;
+      programs.zsh.enable = true;
 
       programs.localsend = {
         enable = true; openFirewall = true;

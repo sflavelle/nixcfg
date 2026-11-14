@@ -35,7 +35,7 @@
 
         uzdoom
 
-        openspeedrun
+        # openspeedrun
 
         # modding
         # balatro-mod-manager
