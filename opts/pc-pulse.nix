@@ -9,7 +9,8 @@
 
 let
   cfg = config.services.pc-pulse;
-  settingsFile = pkgs.formats.toml { }.generate "pc-pulse-config.toml" cfg.settings;
+  settingsFormat = pkgs.formats.toml { };
+  settingsFile = settingsFormat.generate "pc-pulse-config.toml" cfg.settings;
   configPath = "${config.xdg.configHome}/pc-pulse/config.toml";
 in
 {

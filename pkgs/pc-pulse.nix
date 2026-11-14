@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
     owner = "elyerinfox";
     repo = "pc-pulse";
     rev = "v${version}";
-    hash = lib.fakeHash;
+    hash = "sha256-yZZIlN4AGiMbk1KcW4cHpOzlwyy3ZE4ZFYyjV+ofjwg=";
   };
 
-  cargoHash = lib.fakeHash;
+  cargoHash = "sha256-ZCv6+LoMlhraY1iCzgEq5Gi7SLY8yV26hokm97IwQc4=";
 
   meta = {
     description = "Home Assistant agent for monitoring and controlling computers";
