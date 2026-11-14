@@ -8,36 +8,37 @@
                 # PROTON_ENABLE_WAYLAND = "1";
                 # DXVK_HDR = "1";
             };
-            input.tablet = {
+            input.touch = {
                 enabled = true;
                 map_to_output = "Graphica Computer HD Display Unknown";
             };
             output = {
-                "Philips Consumer Electronics Company PHL 216V6 ZV01929011836" = { # Top-Left
+                "Philips Consumer Electronics Company PHL 216V6 ZV01929011836" = { # Rightmost
                     scale = 0.75;
-                    position = [ 0 0 ];
+                    position = [ 7680 0 ];
                     mode = "1920x1080";
                 };
                 "Lenovo Group Limited R45w-30 UPP07HR8" = { # Primary
                     scale = 1.0;
                     tearing = true;
                     vrr = "always";
-                    position = [ 0 1440 ];
+                    position = [ 2560 0 ];
                     mode = "5120x1440@165";
                     layout = {
                         # extent_presets = [ 0.25 0.333 0.5 0.667 0.75 ];
                         scrolling.default_extent_fraction = 0.25;
                     };
                 };
-                "Microstep MSI G24C6 0x00000243" = { # Top-Right
+                "Microstep MSI G24C6 0x00000243" = { # Leftmost
                     scale = 0.75;
-                    position = [ 2560 0 ];
+                    position = [ 0 0 ];
                     mode = "1920x1080@60";
                 };
                 "Graphica Computer HD Display Unknown" = { # Mini Display
-                    scale = 1.25; # 1 is just a touch too small :(
-                    position = [ 1920 2880 ];
+                    scale = 1; # 1 is just a touch too small :(
+                    position = [ 3120 1440 ];
                     mode = "1920x720";
+                    vrr = "always";
                 };
             };
             workspace = [
