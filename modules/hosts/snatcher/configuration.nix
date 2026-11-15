@@ -20,6 +20,9 @@
 
   networking.hostName = "snatcher"; # Define your hostname.
   networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.firewall.allowedTCPPorts = [ 
+    config.home-manager.users.lily.services.pc-pulse.settings.port 
+    ];
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -50,7 +53,13 @@
 
   services.hardware.openrgb.enable = true;
 
-  services.udev.packages = [ pkgs.quark-goldleaf ];
+  services.udev.packages = [ 
+    pkgs.quark-goldleaf
+    pkgs.oversteer
+    ];
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c261", RUN+="${pkgs.usb-modeswitch}/bin/usb_modeswitch -v 046d -p c261 -m 01 -r 01 -C 03 -M '0f00010142'"
+  '';
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -98,11 +107,14 @@
 
     hydrus
 
+    oversteer
+
     olympus
 
     # lmstudio
     
   ];
+  hardware.new-lg4ff.enable = true;
 
   home-manager.users.lily = {
     systemd.user.services.ap-worlds-sync = {
