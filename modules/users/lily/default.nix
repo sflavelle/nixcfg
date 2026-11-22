@@ -64,6 +64,9 @@
 
       programs.zsh = {
         enable = true;
+        autosuggestion.enable = true;
+        syntaxHighlighting.enable = true;
+        historySubstringSearch.enable = true;
         shellAliases = let
             eza = lib.getExe pkgs.eza;
           in {
@@ -76,7 +79,6 @@
         antidote = {
           enable = true;
           plugins = [''
-            zsh-users/zsh-autosuggestions
             ohmyzsh/ohmyzsh
             unixorn/fzf-zsh-plugin
           '']; # explanation of "path:..." and other options explained in Antidote README.
@@ -135,8 +137,12 @@
         enable = true;
         defaultEditor = true;
         settings = {
-          editor.soft-wrap = true;
+          editor.soft-wrap.enable = true;
         };
+      };
+
+      programs.zed-editor = {
+        enable = true;
       };
 
       programs.home-manager.enable = true;
@@ -207,6 +213,18 @@
       services.syncthing = {
         enable = true;
         tray.enable = true;
+      };
+
+      systemd.user.services = {
+        sendspin-client = {
+          Unit.Description = "Sendspin Audio Receiver Client";
+          Service = {
+            ExecStart = "${pkgs.callPackage ../../../pkgs/sendspin-rs-cli.nix { }}/bin/sendspin-rs-cli";
+            Restart = "on-failure";
+            RestartSec = 5;
+          };
+          Install.WantedBy = [ "default.target" ];
+        };
       };
 
     };
