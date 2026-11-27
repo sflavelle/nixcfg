@@ -2,17 +2,17 @@
 
   flake.nixosModules.userLily = { pkgs, lib, config, ... }: let
     primEmail = "me@neurario.com";
-  
+
   in {
     users.users."lily" = {
       isNormalUser = true;
       description = "Lily Flavelle";
       extraGroups = [ "networkmanager" "wheel" "input" "uinput" "audio" ];
-      shell = pkgs.zsh;
+      shell = pkgs.fish;
       linger = true;
       packages = with pkgs; [
         rclone
-        discord 
+        discord
         # materialgram
         imhex
       ];
@@ -106,7 +106,7 @@
             confOmp = ./posh.yaml;
           in ''
           ${lib.getExe pkgs.zoxide} init --cmd cd fish | source
-          ${lib.getExe pkgs.oh-my-posh} init fish -c ${confOmp} | source
+          ${lib.getExe pkgs.oh-my-posh} init fish -c ${confOmp} --eval | source
         '';
       };
 
@@ -117,6 +117,8 @@
       #     polars query desktop_notifications
       #   ];
       # };
+
+      services.kdeconnect.enable = true;
 
       programs.git = {
         enable = true;
@@ -143,6 +145,9 @@
 
       programs.zed-editor = {
         enable = true;
+        extraPackages = with pkgs; [
+          nixd nil
+        ];
       };
 
       programs.home-manager.enable = true;

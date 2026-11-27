@@ -71,11 +71,12 @@
         fastfetch
         fd ripgrep
         fzf
+        file
         yt-dlp
         helix
         inxi witr
         pciutils usbutils mesa-demos vulkan-tools bluez
-        dmidecode hddtemp smartmontools 
+        dmidecode hddtemp smartmontools ddcutil
         iotop btop
         mpv sendspin-go
         (pkgs.callPackage ../../pkgs/vacuumtube.nix {})
@@ -87,7 +88,7 @@
         rar zip
         imagemagick ffmpeg
         jq yq
-        wl-clipboard-rs
+        wl-clipboard-rs wtype
         inputs.nix-converter.packages.${pkgs.stdenv.hostPlatform.system}.default
 
         vivaldi vivaldi-ffmpeg-codecs
@@ -95,7 +96,7 @@
         inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty
         helium
-        
+
         # voxtype voxtype-vulkan
         netbird
         zoxide
@@ -117,10 +118,11 @@
         game-devices-udev-rules
 
         waydroid-helper
+        gsettings-desktop-schemas glib
       ];
 
       services.openssh.enable = true;
-      
+
       services.flatpak.enable = true;
 
       services.tailscale = {
@@ -136,9 +138,14 @@
         enable = true; openFirewall = true;
       };
 
+      programs.kdeconnect = {
+        enable = true;
+        openFirewall = true;
+      };
+
       programs.xonsh.enable = true;
 
       virtualisation.waydroid.enable = true;
-  
+
   };
 }
