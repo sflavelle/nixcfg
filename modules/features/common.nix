@@ -84,7 +84,7 @@
         rclone
         trash-cli playerctl
         tree
-        unrar unzip
+        unrar unzip _7zz
         rar zip
         imagemagick ffmpeg
         jq yq
@@ -122,8 +122,8 @@
       ];
 
       services.openssh.enable = true;
-
       services.flatpak.enable = true;
+      services.gvfs.enable = true;
 
       services.tailscale = {
         enable = true;
@@ -143,7 +143,10 @@
         openFirewall = true;
       };
 
-      programs.xonsh.enable = true;
+      programs.xonsh = {
+        enable = true;
+        extraPackages = ps: with ps; [ numpy ps.requests ps.pip ];
+      };
 
       virtualisation.waydroid.enable = true;
 

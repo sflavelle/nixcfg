@@ -20,8 +20,8 @@
 
   networking.hostName = "snatcher"; # Define your hostname.
   networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.firewall.allowedTCPPorts = [ 
-    config.home-manager.users.lily.services.pc-pulse.settings.port 
+  networking.firewall.allowedTCPPorts = [
+    config.home-manager.users.lily.services.pc-pulse.settings.port
     ];
 
   # Enable networking
@@ -53,7 +53,7 @@
 
   services.hardware.openrgb.enable = true;
 
-  services.udev.packages = [ 
+  services.udev.packages = [
     pkgs.quark-goldleaf
     pkgs.oversteer
     ];
@@ -112,7 +112,7 @@
     olympus
 
     # lmstudio
-    
+
   ];
   hardware.new-lg4ff.enable = true;
 
@@ -171,7 +171,7 @@
   environment.systemPackages = with pkgs; [
     vscodium-fhs nixfmt
     SDL2 glew
-    # inputs.iloader.packages.${pkgs.stdenv.hostPlatform.system}.default
+    iloader
   ];
   services.usbmuxd.enable = true;
 
@@ -186,8 +186,11 @@
 
   services.wivrn = {
     enable = true;
+    autoStart = true;
+    highPriority = true;
     steam.enable = true;
     steam.importOXRRuntimes = true;
+
   };
 
   programs.obs-studio.enable = true;

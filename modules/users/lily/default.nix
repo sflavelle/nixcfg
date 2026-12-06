@@ -15,6 +15,7 @@
         discord
         # materialgram
         imhex
+        bitwarden-cli
       ];
     };
 
