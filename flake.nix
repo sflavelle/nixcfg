@@ -29,7 +29,6 @@
     nixcord.inputs.home-manager.follows = "home-manager";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
     demucs.url = "github:mukize/demucs.nix";
-    iloader.url = "github:nab138/iloader";
     audiocpp.url = "github:0xShug0/audio.cpp";
     audiocpp.inputs.nixpkgs.follows = "nixpkgs";
     artcraft.url = "github:ipeglin/artcraft-nix";
@@ -38,6 +37,8 @@
       url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole.url = "github:noctalia-dev/luciole";
+
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
     millennium.inputs.nixpkgs.follows = "nixpkgs";
 
