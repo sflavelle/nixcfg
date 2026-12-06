@@ -24,6 +24,7 @@
     {
       imports = [
         inputs.umbriel.nixosModules.default
+        inputs.luciole.nixosModules.default
       ];
 
       # System: install Umbriel + portal + session .desktop
@@ -43,6 +44,20 @@
         systemd.enable = true;
         systemd.target = "umbriel-session.target";
         recommendedServices.enable = true;
+      };
+
+      programs.luciole.enable = true;
+
+      xdg.portal = {
+        enable = true;
+        extraPortals = [
+          inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+          pkgs.xdg-desktop-portal-gtk
+        ];
+        config.common = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+        };
       };
 
       home-manager.users.lily = {
@@ -279,7 +294,7 @@
                 "Mod+V" = "spawn ${nipc} panel-toggle clipboard";
 
                 "Mod+E" = "spawn ${term} --class=yazi -e ${lib.getExe pkgs.yazi}";
-                "Mod+Shift+E" = "spawn ${lib.getExe pkgs.kdePackages.dolphin}";
+                "Mod+Shift+E" = "spawn ${lib.getExe inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default}";
                 "Mod+B" = "spawn ${browser}";
 
                 "Mod+Shift+Escape" = "spawn ${term} --class=btop -e ${lib.getExe pkgs.btop}";
@@ -425,6 +440,10 @@
               {
                 match.app_id = "^(Alacritty|kitty|org\\.gnome\\.Nautilus)$";
                 default_scrolling_extent_px = 800;
+              }
+              {
+                match.app_id = "localsend";
+                default_scrolling_extent_px = 600;
               }
             ];
           };
