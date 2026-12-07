@@ -28,7 +28,7 @@
       pciutils
     ];
 
-    services.iio-sensor-proxy.enable = true; # accelerometer / rotation
+    hardware.sensor.iio.enable = true; # accelerometer / rotation
     zramSwap.enable = true;                  # 8 GB is tight once a desktop runs
 
     # mobile-nixos finds root by filesystem label from this, not by partition name.
