@@ -17,6 +17,7 @@
 
   flake.nixosModules.umbriel =
     {
+      config,
       pkgs,
       lib,
       ...
@@ -79,9 +80,11 @@
 
             # General — https://docs.noctalia.dev/umbriel/configuration/#general
             general = {
-              autostart = [
+              autostart = let
+                x86 = config.nixpkgs.hostPlatform.system == "x86_64-linux";
+                in [
                 # (lib.getExe pkgs.noctalia)
-                (lib.getExe pkgs.discord)
+                (lib.optionals x86 (lib.getExe pkgs.discord))
                 (lib.getExe pkgs.telegram-desktop)
               ];
               mod_key = "Super"; # Mod in keybinds; Alt when nested (same as niri cursor mod)

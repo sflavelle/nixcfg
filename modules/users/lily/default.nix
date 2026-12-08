@@ -2,6 +2,8 @@
 
   flake.nixosModules.userLily = { pkgs, lib, config, ... }: let
     primEmail = "me@neurario.com";
+    # Discord and its Vencord patch have no aarch64 Linux build.
+    x86 = config.nixpkgs.hostPlatform.system == "x86_64-linux";
 
   in {
     users.users."lily" = {
@@ -12,10 +14,11 @@
       linger = true;
       packages = with pkgs; [
         rclone
-        discord
         # materialgram
         imhex
         bitwarden-cli
+      ] ++ lib.optionals x86 [
+        discord
       ];
     };
 
@@ -56,7 +59,8 @@
         };
       };
 
-      programs.nixcord = {
+      # Discord has no aarch64 Linux build, and nixcord patches its package.
+      programs.nixcord = lib.mkIf x86 {
         enable = true;
         discord.enable = true;
         discord.vencord.enable = true;

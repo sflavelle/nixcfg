@@ -291,6 +291,22 @@
         "type": "github"
       }
     },
+    "mobile-nixos": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794769191,
+        "narHash": "sha256-F7CPTm/KzJOxgnzzcIRl6si/TaF90Y/2D+rtLxXFBbo=",
+        "owner": "NixOS",
+        "repo": "mobile-nixos",
+        "rev": "820abae034cf834319f04cc45a76ee3577a64aa5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "mobile-nixos",
+        "type": "github"
+      }
+    },
     "nix-converter": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -616,6 +632,7 @@
         "import-tree": "import-tree",
         "luciole": "luciole",
         "millennium": "millennium",
+        "mobile-nixos": "mobile-nixos",
         "nix-converter": "nix-converter",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_8",

@@ -10,7 +10,13 @@
     };
   };
 
-  flake.nixosModules.commonSetup = { pkgs, lib, self', ... }: {
+  flake.nixosModules.commonSetup = { config, pkgs, lib, self', ... }:
+    let
+      # Some of this list has no aarch64 Linux build at all (Steam, Wine, the
+      # Chromium forks). Gate them so the same module is importable on the
+      # tablet instead of failing the whole host.
+      x86 = config.nixpkgs.hostPlatform.system == "x86_64-linux";
+    in {
       imports = [
         inputs.home-manager.nixosModules.home-manager
         inputs.agenix.nixosModules.default
@@ -34,7 +40,7 @@
       };
 
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
-      nixpkgs.overlays = [
+      nixpkgs.overlays = lib.optionals x86 [
         inputs.helium.overlays.default
       ];
 
@@ -48,11 +54,8 @@
 
       environment.systemPackages = with pkgs; [
         blanket
-        dbeaver-bin
-        feishin music-assistant-desktop
         audacity
         gimp inkscape
-        libreoffice
         pwvucontrol
 
         # mini tools
@@ -84,18 +87,15 @@
         rclone
         trash-cli playerctl
         tree
-        unrar unzip _7zz
-        rar zip
+        unzip _7zz
+        zip
         imagemagick ffmpeg
         jq yq
         wl-clipboard-rs wtype
         inputs.nix-converter.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-        vivaldi vivaldi-ffmpeg-codecs
-        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty
-        helium
 
         # voxtype voxtype-vulkan
         netbird
@@ -111,6 +111,20 @@
 
         syncthing
 
+        gsettings-desktop-schemas glib
+      ]
+      # Binaries with no aarch64 Linux build, plus the gaming/Android-in-a-box
+      # stack that assumes x86. Kept off ARM hosts rather than failing the build.
+      ++ lib.optionals x86 [
+        dbeaver-bin
+        feishin music-assistant-desktop
+
+        vivaldi vivaldi-ffmpeg-codecs
+        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+        helium
+
+        libreoffice
+
         steam-run
         wine
         winePackages.yabridge
@@ -118,7 +132,6 @@
         game-devices-udev-rules
 
         waydroid-helper
-        gsettings-desktop-schemas glib
       ];
 
       services.openssh.enable = true;
@@ -148,7 +161,7 @@
         extraPackages = ps: with ps; [ numpy ps.requests ps.pip ];
       };
 
-      virtualisation.waydroid.enable = true;
+      virtualisation.waydroid.enable = x86;
 
   };
 }
