@@ -4,8 +4,8 @@
     home-manager.url = "github:nix-community/home-manager";
 
     # ARM projects
-#     mobile-nixos.url = "github:mobile-nixos/mobile-nixos";
-#     mobile-nixos.flake = false;
+    mobile-nixos.url = "github:NixOS/mobile-nixos";
+    mobile-nixos.flake = false;
 
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
