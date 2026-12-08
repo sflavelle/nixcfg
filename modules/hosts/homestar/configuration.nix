@@ -3,6 +3,7 @@
   flake.nixosModules.homestarConfig = { config, pkgs, lib, ... }: {
     networking.hostName = "homestar";
     networking.networkmanager.enable = true;
+    networking.nftables.enable = true;
 
     time.timeZone = "Australia/Melbourne";
     i18n.defaultLocale = "en_AU.UTF-8";
@@ -43,8 +44,9 @@
     # --- Desktop sessions -------------------------------------------------
     # `services.xserver.desktopManager.phosh` is the supported NixOS path
     # (see mobile-nixos examples/phosh); it wires the session and greeter.
-    services.xserver.enable = true;
-    services.xserver.desktopManager.phosh = {
+    services.displayManager.phrog.enable = true;
+    programs.noctalia.enable = true;
+    services.desktopManager.phosh = {
       enable = true;
       user = "lily";
       group = "users";

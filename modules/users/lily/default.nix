@@ -3,7 +3,7 @@
   flake.nixosModules.userLily = { pkgs, lib, config, ... }: let
     primEmail = "me@neurario.com";
     # Discord and its Vencord patch have no aarch64 Linux build.
-    x86 = pkgs.stdenv.hostPlatform.isx86_64;
+    x86 = config.nixpkgs.hostPlatform.system == "x86_64-linux";
 
   in {
     users.users."lily" = {

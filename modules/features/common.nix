@@ -10,12 +10,12 @@
     };
   };
 
-  flake.nixosModules.commonSetup = { pkgs, lib, self', ... }:
+  flake.nixosModules.commonSetup = { config, pkgs, lib, self', ... }:
     let
       # Some of this list has no aarch64 Linux build at all (Steam, Wine, the
       # Chromium forks). Gate them so the same module is importable on the
       # tablet instead of failing the whole host.
-      x86 = pkgs.stdenv.hostPlatform.isx86_64;
+      x86 = config.nixpkgs.hostPlatform.system == "x86_64-linux";
     in {
       imports = [
         inputs.home-manager.nixosModules.home-manager
@@ -56,7 +56,6 @@
         blanket
         audacity
         gimp inkscape
-        libreoffice
         pwvucontrol
 
         # mini tools
@@ -88,8 +87,8 @@
         rclone
         trash-cli playerctl
         tree
-        unrar unzip _7zz
-        rar zip
+        unzip _7zz
+        zip
         imagemagick ffmpeg
         jq yq
         wl-clipboard-rs wtype
@@ -123,6 +122,8 @@
         vivaldi vivaldi-ffmpeg-codecs
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         helium
+
+        libreoffice
 
         steam-run
         wine
