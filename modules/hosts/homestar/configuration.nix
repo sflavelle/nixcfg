@@ -33,6 +33,7 @@
       # keyboard) and handles rotation; Umbriel is the keyboard-attached
       # alternative. Both show up in the session list.
       gnome-console
+      gnome-session
       epiphany
       gnome-text-editor
       celluloid
@@ -42,6 +43,10 @@
     # `services.xserver.desktopManager.phosh` is the supported NixOS path
     # (see mobile-nixos examples/phosh); it wires the session and greeter.
     services.displayManager.phrog.enable = true;
+    services.displayManager.phrog.phocConfig."output:eDP-1".scale = 2;
+    # greetd owns the seat; phosh's own tty1 unit fights it for the VT.
+    systemd.services.phosh.wantedBy = lib.mkForce [ ];
+
     programs.noctalia.enable = true;
     services.desktopManager.phosh = {
       enable = true;
