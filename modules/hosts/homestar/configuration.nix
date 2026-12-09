@@ -76,7 +76,7 @@
       fsType = "ext4";
     };
 
-    environment.sessionVariables.ALSA_CONFIG_UCM2 = "${ucmConf}/share/alsa/ucm2";
+    environment.variables.ALSA_CONFIG_UCM2 = lib.mkForce "${ucmConf}/share/alsa/ucm2";
 
     # ---------------------------------------------------------------------
     # Keeping the kernel partition in step with the system.
