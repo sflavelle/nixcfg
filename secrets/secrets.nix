@@ -9,4 +9,5 @@ in
   "rclone-ndcfiles.age".publicKeys = users ++ systems;
   "rclone-hermes.age".publicKeys = users ++ systems;
   "hermes.yaml".publicKeys = [lily snatcher];
+  "root.nix-access-tokens-github.age".publicKeys = users ++ systems;
 }

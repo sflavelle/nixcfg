@@ -36,8 +36,16 @@
             group = "users";
             mode = "770";
           };
+          github-token = {
+            file = ../../secrets/root.nix-access-tokens-github.age;
+          };
         };
       };
+
+      nix.extraOptions = ''
+        !include ${config.age.secrets.nix-access-tokens-github.path}
+      '';
+
 
       nix.settings.experimental-features = [ "nix-command" "flakes" ];
       nixpkgs.overlays = lib.optionals x86 [
