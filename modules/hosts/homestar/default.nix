@@ -8,6 +8,7 @@
       (import "${inputs.mobile-nixos}/lib/configuration.nix" { device = null; })
 
       self.nixosModules.homestarDevice
+      self.nixosModules.homestarQuirks
       self.nixosModules.homestarConfig
 
       # Shared desktop/shell configuration, minus the x86-only packages
