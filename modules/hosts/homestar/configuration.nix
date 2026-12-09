@@ -1,6 +1,16 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.homestarConfig = { config, pkgs, lib, ... }: {
+  flake.nixosModules.homestarConfig = { config, pkgs, lib, ... }:
+  let
+    # homestar drives four speakers off one PCM; upstream assumes two.
+    ucmConf = pkgs.alsa-ucm-conf.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        substituteInPlace \
+          $out/share/alsa/ucm2/Qualcomm/sc7180/rt5682-max98357a/HiFi.conf \
+          --replace-fail 'PlaybackChannels 2' 'PlaybackChannels 4'
+      '';
+    });
+  in {
     networking.hostName = "homestar";
     networking.networkmanager.enable = true;
     networking.nftables.enable = true;
@@ -24,7 +34,7 @@
     environment.systemPackages = with pkgs; [
       vboot-utils # cgpt / futility, needed to poke the kernel partition
       e2fsprogs   # dumpe2fs / resize2fs for the grow-root service
-      alsa-ucm-conf
+      alsa-utils alsa-ucm-conf
       iw
       usbutils
       pciutils
@@ -43,7 +53,7 @@
     # `services.xserver.desktopManager.phosh` is the supported NixOS path
     # (see mobile-nixos examples/phosh); it wires the session and greeter.
     services.displayManager.phrog.enable = true;
-    services.displayManager.phrog.phocConfig."output:eDP-1".scale = 2;
+    services.displayManager.phrog.phocConfig."output:eDP-1".scale = 1.75;
     # greetd owns the seat; phosh's own tty1 unit fights it for the VT.
     systemd.services.phosh.wantedBy = lib.mkForce [ ];
 
@@ -65,6 +75,8 @@
       device = "/dev/disk/by-label/NIXOS_SYSTEM";
       fsType = "ext4";
     };
+
+    environment.sessionVariables.ALSA_CONFIG_UCM2 = "${ucmConf}/share/alsa/ucm2";
 
     # ---------------------------------------------------------------------
     # Keeping the kernel partition in step with the system.
