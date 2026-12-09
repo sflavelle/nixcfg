@@ -43,7 +43,7 @@
       };
 
       nix.extraOptions = ''
-        !include ${config.age.secrets.nix-access-tokens-github.path}
+        !include ${config.age.secrets.github-token.path}
       '';
 
 
