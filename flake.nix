@@ -39,8 +39,8 @@
     };
     luciole.url = "github:noctalia-dev/luciole";
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    millennium.inputs.nixpkgs.follows = "nixpkgs";
+    # millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    # millennium.inputs.nixpkgs.follows = "nixpkgs";
 
     hermes-agent.url = "github:NousResearch/hermes-agent";
   };
