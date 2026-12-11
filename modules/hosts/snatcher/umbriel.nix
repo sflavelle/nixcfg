@@ -53,50 +53,50 @@
             workspace = [
                 {
                     name = "Browser";
-                    output = "Lenovo Group Limited R45w-30 UPP07HR8";
+                    home_output = "Lenovo Group Limited R45w-30 UPP07HR8";
                     # layout.mode = "master";
                     # layout.master.position = "center";
                 }
                 {
                     name = "Chat";
-                    output = "Microstep MSI G24C6 0x00000243";
+                    home_output = "Microstep MSI G24C6 0x00000243";
                     # layout.mode = "dwindle";
                 }
                 {
                     name = "Games";
-                    output = "Lenovo Group Limited R45w-30 UPP07HR8";
+                    home_output = "Lenovo Group Limited R45w-30 UPP07HR8";
                 }
                 {
                     name = "Work";
-                    output = "Lenovo Group Limited R45w-30 UPP07HR8";
+                    home_output = "Lenovo Group Limited R45w-30 UPP07HR8";
                 }
                 {
                     name = "Sysmon";
-                    output = "Microstep MSI MAG161V AA1H010800607";
+                    home_output = "Microstep MSI MAG161V AA1H010800607";
                     layout.mode = "dwindle";
                 }
                 {
                     name = "Utils";
-                    output = "Microstep MSI MAG161V AA1H010800607";
+                    home_output = "Microstep MSI MAG161V AA1H010800607";
                     # layout.mode = "dwindle";
                 }
                 {
                     name = "Music";
-                    output = "Microstep MSI MAG161V AA1H010800607";
+                    home_output = "Microstep MSI MAG161V AA1H010800607";
                 }
                 {
                     name = "Media";
-                    output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
+                    home_output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
                     layout.mode = "dwindle";
                 }
                 {
                     name = "Dashboard";
-                    output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
+                    home_output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
                     layout.mode = "master";
                 }
                 {
                     name = "Archipelago";
-                    output = "Microstep MSI MAG161V AA1H010800607";
+                    home_output = "Microstep MSI MAG161V AA1H010800607";
                     layout.mode = "master";
                 }
             ];
