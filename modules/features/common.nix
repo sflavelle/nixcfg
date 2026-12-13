@@ -60,11 +60,22 @@
         extraSpecialArgs = { inherit inputs; };
       };
 
+      fonts.packages = with pkgs; [
+        nerd-fonts.bigblue-terminal
+        nerd-fonts._0xproto
+        nerd-fonts.adwaita-mono
+        nerd-fonts.caskaydia-cove
+        nerd-fonts.shure-tech-mono
+      ];
+
       environment.systemPackages = with pkgs; [
         blanket
         audacity
         gimp inkscape
         pwvucontrol
+        fluxer-bin
+        ladybird
+        font-manager
 
         # mini tools
         mousam gitte
@@ -104,6 +115,7 @@
 
         inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
         self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty
+        self.packages.${pkgs.stdenv.hostPlatform.system}.neuKitty
 
         # voxtype voxtype-vulkan
         netbird
