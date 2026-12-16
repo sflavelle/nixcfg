@@ -146,8 +146,8 @@
         libreoffice
 
         steam-run
-        wine
-        winePackages.yabridge
+        wine wine64
+        wine64Packages.yabridge
 
         game-devices-udev-rules
 
