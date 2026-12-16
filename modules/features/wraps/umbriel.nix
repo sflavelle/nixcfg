@@ -75,7 +75,7 @@
             # Noctalia writes ~/.config/umbriel/noctalia.toml; this makes Umbriel load it (main file still wins)
             include = {
               files = [ "noctalia.toml" ];
-              optional.files = [ "outputs.toml" ];
+              optional.files = [ "outputs.toml" "noctalia-shaders.toml" ];
             };
 
             # General — https://docs.noctalia.dev/umbriel/configuration/#general
@@ -268,6 +268,14 @@
             environment = {
               "QT_QPA_PLATFORMTHEME" = "qt6ct";
             };
+            scratchpad = [
+              {
+                name = "music";
+                spawn_when_empty = lib.getExe pkgs.feishin;
+                hide_when_empty = true;
+                layout.mode = "scrolling";
+              }
+            ];
             keybinds =
               let
                 zenb = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -276,7 +284,7 @@
                 nipc = "${noct} msg";
                 uipc = "${lib.getExe pkgs.umbriel} msg";
                 browser = lib.getExe zenb;
-                term = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.neuAlacritty;
+                term = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.neuKitty;
               in
               {
                 # Window Management
@@ -354,8 +362,7 @@
                 "Mod+Shift+9" = "window-move-to-workspace --index 9";
                 "Mod+Return" = "workspace-set-layout toggle";
 
-                "Mod+S" = "scratchpad-toggle";
-                "Mod+Shift+S" = "window-toggle-scratchpad";
+                "Mod+M" = "scratchpad-toggle music";
 
                 "Mod+Minus" = "window-modify-primary-extent -0.1";
                 "Mod+Equal" = "window-modify-primary-extent 0.1";

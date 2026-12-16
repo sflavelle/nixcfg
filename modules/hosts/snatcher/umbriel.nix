@@ -8,9 +8,12 @@
                 PROTON_ENABLE_WAYLAND = "1";
                 DXVK_HDR = "1";
             };
-            general.autostart = [
-              "flatpak run app.fluxer.FluxerCanary"
+            include.files = [
+              "${config.programs.umbriel.package}/share/umbriel/effects/border/audio/effect.toml"
             ];
+            general.autostart = [
+            ];
+            input.x11_input_allow = true;
             input.touch = {
                 enabled = true;
                 map_to_output = "Graphica Computer HD Display Unknown";
@@ -26,6 +29,7 @@
                     tearing = true;
                     vrr = "always";
                     hdr = "auto";
+                    focus_at_startup = true;
                     position = [ 1920 0 ];
                     mode = "5120x1440@165";
                     layout = {
@@ -81,10 +85,6 @@
                     # layout.mode = "dwindle";
                 }
                 {
-                    name = "Music";
-                    home_output = "Microstep MSI MAG161V AA1H010800607";
-                }
-                {
                     name = "Media";
                     home_output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
                     layout.mode = "dwindle";
@@ -94,11 +94,14 @@
                     home_output = "Philips Consumer Electronics Company PHL 216V6 ZV01929011836";
                     layout.mode = "master";
                 }
-                {
-                    name = "Archipelago";
-                    home_output = "Microstep MSI MAG161V AA1H010800607";
-                    layout.mode = "master";
-                }
+            ];
+            scratchpad = [
+              {
+                name = "archipelago";
+                spawn_when_empty = "alacritty /home/lily/AP/ArchipelagoLite/aplite";
+                hide_when_empty = true;
+                layout.mode = "scrolling";
+              }
             ];
             window_rule = [
                 {
@@ -114,7 +117,14 @@
                 }
                 {
                     match.app_id = "(feishin)";
-                    default_workspace = "Music";
+                    default_scratchpad = "music";
+                    border_effect = "audio";
+                    default_maximize_to_edges = true;
+                }
+                {
+                    match.app_id = "(com.bitwig.BitwigStudio)";
+                    default_workspace = "Work";
+                    border_effect = "audio";
                     default_maximize_to_edges = true;
                 }
                 {
@@ -162,13 +172,17 @@
                 {
                   match.app_id = "^zen$";
                   match.title = "Little Zen$";
-                  default_scrolling_extent = 0.33;
+                  default_scrolling_extent = 0.25;
                 }
                 {
                     match.app_id = "ArchipelagoLauncher";
-                    default_workspace = "Archipelago";
+                    default_scratchpad = "archipelago";
                 }
             ];
+            keybinds = {
+              "Mod+G" = "scratchpad-toggle archipelago";
+              "Mod+Shift+G" = "window-toggle-scratchpad archipelago";
+            };
         };
     };
 }
