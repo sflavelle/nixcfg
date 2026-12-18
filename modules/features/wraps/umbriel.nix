@@ -375,9 +375,14 @@
                   action = "overview-toggle";
                   repeat = false;
                 };
-                "Ctrl+Alt+Delete" = "session-quit";
-                # "Mod+Comma".spawn-sh = "${ipc} settings toggle";
-                # "Mod+L".spawn-sh = "${ipc} lock lock";
+
+                "Mod+Shift+Slash" = {
+                  action = "overview-toggle spread";
+                  repeat = false;
+                };
+
+                "Ctrl+Alt+Delete" = "${nipc} panel-toggle session";
+                "Mod+L" = "${nipc} session lock";
 
                 "Print" = "spawn ${nipc} screenshot-region";
                 "Ctrl+Print" = "spawn ${nipc} screenshot-fullscreen";
