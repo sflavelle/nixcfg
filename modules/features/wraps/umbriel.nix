@@ -381,8 +381,8 @@
                   repeat = false;
                 };
 
-                "Ctrl+Alt+Delete" = "${nipc} panel-toggle session";
-                "Mod+L" = "${nipc} session lock";
+                "Ctrl+Alt+Delete" = "spawn ${nipc} panel-toggle session";
+                "Mod+L" = "spawn ${nipc} session lock";
 
                 "Print" = "spawn ${nipc} screenshot-region";
                 "Ctrl+Print" = "spawn ${nipc} screenshot-fullscreen";
