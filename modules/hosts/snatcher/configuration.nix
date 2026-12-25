@@ -27,6 +27,9 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  services.journald.upload.enable = true;
+  services.journald.upload.settings.Upload.URL = "http://10.20.0.99:9428/insert/journald";
+
   # Set your time zone.
   time.timeZone = "Australia/Melbourne";
 
@@ -137,6 +140,7 @@
             type = "sftp";
             host = "10.20.0.98";
             user = "hermes";
+            key_file = "/home/lily/.ssh/id_ed25519";
             # pacer-min-sleep = "0.01ms";
           };
           mounts."/" = {
