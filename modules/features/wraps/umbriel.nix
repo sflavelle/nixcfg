@@ -226,6 +226,9 @@
               zoom = 0.5;
               workspace_wallpaper = false;
               # background_blur = true;
+              spread = {
+                all_outputs = false;
+              };
             };
 
             # Input — https://docs.noctalia.dev/umbriel/input/
@@ -386,6 +389,7 @@
 
                 "Print" = "spawn ${nipc} screenshot-region";
                 "Ctrl+Print" = "spawn ${nipc} screenshot-fullscreen";
+                "Alt+Print" = "spawn ${nipc} screenshot-window";
                 "Shift+Print" = "spawn ${nipc} screenshot-annotate";
 
                 # Multimedia Keys
