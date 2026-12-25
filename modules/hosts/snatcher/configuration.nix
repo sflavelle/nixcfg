@@ -48,6 +48,8 @@
     LC_TIME = "en_AU.UTF-8";
   };
 
+  hardware.opentabletdriver.enable = true;
+
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.noctalia-greeter.enable = true;
   services.displayManager.defaultSession = "umbriel";
@@ -107,6 +109,7 @@
       };
     })
     # inputs.audiocpp.packages.x86_64-linux.rocm
+    krita
 
     hydrus
 
