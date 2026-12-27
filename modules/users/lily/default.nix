@@ -24,6 +24,7 @@
 
     home-manager.sharedModules = [
       inputs.nixcord.homeModules.nixcord
+      inputs.nixvim.homeModules.nixvim
       ../../../opts/pc-pulse.nix
     ];
 
@@ -63,7 +64,7 @@
       programs.nixcord = lib.mkIf x86 {
         enable = true;
         discord.enable = true;
-        discord.vencord.enable = true;
+        discord.electron.enable = true;
         config.useQuickCss = true;
       };
 
@@ -142,9 +143,27 @@
 
       programs.helix = {
         enable = true;
-        defaultEditor = true;
+        # defaultEditor = true;
         settings = {
           editor.soft-wrap.enable = true;
+        };
+      };
+
+      programs.nixvim = {
+        enable = true;
+        defaultEditor = true;
+        vimdiffAlias = true;
+        viAlias = true;
+        vimAlias = true;
+        plugins = {
+          lz-n.enable = true; # lazy-loading
+          glow = {
+            enable = true;
+            lazyLoad.settings.ft = "markdown";
+          };
+          nvim-autopairs.enable = true;
+          rainbow.enable = true;
+          transparent.enable = true;
         };
       };
 

@@ -17,6 +17,7 @@
 
     # Program Wrappers
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
+    nixvim.url = "github:nix-community/nixvim";
 
     # Other programs
     zen-browser.url = "github:youwen5/zen-browser-flake";
@@ -33,10 +34,7 @@
     audiocpp.inputs.nixpkgs.follows = "nixpkgs";
     artcraft.url = "github:ipeglin/artcraft-nix";
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    umbriel.url = "github:noctalia-dev/umbriel";
     luciole.url = "github:noctalia-dev/luciole";
 
     # millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
